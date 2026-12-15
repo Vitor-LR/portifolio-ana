@@ -1195,6 +1195,8 @@ textarea {
 /* ---------- 10. PÁGINAS DE SERVIÇO ---------- */
 
 .servico {
+    --servico-titulo: clamp(1.6rem, 3.5vw, 2.4rem);
+
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -1212,9 +1214,15 @@ textarea {
     transition: opacity 0.2s ease;
 }
 
+/* a seta e a palavra deslizam juntas; o link em si fica parado, para a área de
+   hover não fugir do cursor */
+.servico__voltar .icon,
+.servico__voltar span {
+    transition: transform 0.25s ease;
+}
+
 .servico__voltar .icon {
     transform: scaleX(-1);
-    transition: transform 0.25s ease;
 }
 
 .servico__voltar:hover {
@@ -1222,7 +1230,11 @@ textarea {
 }
 
 .servico__voltar:hover .icon {
-    transform: scaleX(-1) translateX(4px);
+    transform: translateX(-5px) scaleX(-1);
+}
+
+.servico__voltar:hover span {
+    transform: translateX(-5px);
 }
 
 .servico__inner {
@@ -1260,7 +1272,7 @@ textarea {
 .servico__titulo {
     margin-bottom: 1.25rem;
     color: var(--brand);
-    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-size: var(--servico-titulo);
     font-weight: 700;
     line-height: 1.15;
     text-transform: uppercase;
@@ -1317,6 +1329,35 @@ textarea {
 
 .servico__outros a:hover {
     text-decoration-thickness: 2px;
+}
+
+/* Lado a lado (desktop): a foto tem a altura do texto e começa exatamente
+   na linha do topo das letras do título. Por ser absoluta, ela não interfere na altura da linha:
+   quem manda é o texto. */
+@media (min-width: 901px) {
+    .servico__inner {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 600px));
+        align-content: center;
+        align-items: stretch;
+    }
+
+    .servico__imagem {
+        position: relative;
+    }
+
+    .servico__imagem img {
+        position: absolute;
+        /* 0.21em = folga entre o topo da caixa do título e o topo das maiúsculas */
+        top: calc(var(--servico-titulo) * 0.21);
+        left: 0;
+        width: 100%;
+        height: calc(100% - var(--servico-titulo) * 0.21 - 0.35rem);
+        max-width: none;
+        max-height: none;
+        /* se a coluna for estreita, a sobra fica embaixo, nunca perto do título */
+        object-position: center top;
+    }
 }
 
 /* ---------- 11. ANIMAÇÕES DE ENTRADA ---------- */
