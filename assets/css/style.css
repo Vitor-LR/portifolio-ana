@@ -1331,13 +1331,13 @@ textarea {
         translate: 0 20px;
     }
 
-    /* entrada lenta e suave: a transparência sobe aos poucos e o deslocamento
-       desacelera até assentar. O atraso (--reveal-delay) vem do script.js e
+    /* entrada suave, sem demorar: a transparência já começa a subir de imediato
+       e o deslocamento desacelera até assentar. O atraso (--reveal-delay) vem do script.js e
        escalona os itens que entram na tela ao mesmo tempo. */
     .js .reveal.is-visible {
         opacity: 1;
         translate: none;
-        transition: opacity 1.1s cubic-bezier(0.33, 0, 0.2, 1), translate 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 0.85s cubic-bezier(0.25, 0.6, 0.3, 1), translate 0.95s cubic-bezier(0.16, 1, 0.3, 1);
         transition-delay: var(--reveal-delay, 0s);
     }
 

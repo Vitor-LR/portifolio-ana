@@ -92,7 +92,7 @@ portifolio-ana/
   valor.
 - **Efeito elástico**: o deslocamento máximo (`MAX` em `js/elastic-scroll.js`)
   precisa ser menor que a variável `--overscroll` do CSS, senão o vão volta.
-- **Depois de mudar CSS ou JS**: aumente o `?v=8` nas tags `<link>`/`<script>`
+- **Depois de mudar CSS ou JS**: aumente o `?v=9` nas tags `<link>`/`<script>`
   para o navegador dos visitantes baixar a versão nova.
 
 ## Como rodar localmente

@@ -277,9 +277,9 @@
 
         items.forEach(function (el) { el.classList.add('reveal'); });
 
-        var BASE = 0.1;     // respiro antes de começar a aparecer (s)
-        var STEP = 0.14;    // intervalo entre itens que entram juntos (s)
-        var LONGEST = 1.3;  // maior duração da transição no CSS (s)
+        var BASE = 0.03;    // respiro antes de começar a aparecer (s)
+        var STEP = 0.09;    // intervalo entre itens que entram juntos (s)
+        var LONGEST = 0.95; // maior duração da transição no CSS (s)
 
         // Depois de revelado, o elemento larga as classes: assim os hovers
         // voltam a usar as próprias transições (sem o atraso da entrada).
@@ -312,7 +312,7 @@
                 show(entry.target, above ? 0 : BASE + (order++) * STEP);
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
 
         items.forEach(function (el) { observer.observe(el); });
     })();
