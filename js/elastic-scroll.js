@@ -12,6 +12,9 @@
    Por isso o deslocamento máximo (MAX) tem de ser menor que a
    variável --overscroll do CSS.
 
+   Entradas: roda do mouse/trackpad nas duas pontas; toque apenas
+   no fim da página (no topo, o celular usa "puxar para atualizar").
+
    A navbar flutuante fica de fora. Em repouso, o transform e o
    will-change são removidos por completo.
    Desligado em prefers-reduced-motion.
@@ -78,12 +81,14 @@
         start();
     }, { passive: true });
 
+    // Toque: só no FIM da página. No topo, o gesto de puxar para baixo fica com o
+    // navegador ("puxar para atualizar" do celular) — o elástico não disputa com ele.
     var startY = 0;
     window.addEventListener('touchstart', function (e) { startY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener('touchmove', function (e) {
         if (locked()) return;
         var dy = e.touches[0].clientY - startY;
-        if ((atTop() && dy > 0) || (atBottom() && dy < 0)) {
+        if (atBottom() && dy < 0) {
             holding = true;
             var resist = 1 - Math.min(Math.abs(dy) / 600, 0.8);
             target = clamp(dy * 0.14 * resist);

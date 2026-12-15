@@ -20,6 +20,15 @@
     var toggle = document.querySelector('.navbar__toggle');
     var links = document.querySelector('.navbar__links');
 
+    // Marca no <html> quando a página saiu do topo. O CSS usa isso para liberar o
+    // "puxar para atualizar" do celular só no topo (ver overscroll-behavior).
+    var root = document.documentElement;
+    var setPastTop = function () {
+        root.classList.toggle('is-past-top', window.scrollY > 2);
+    };
+    setPastTop();
+    window.addEventListener('scroll', setPastTop, { passive: true });
+
     // A barra encosta mais no topo e ganha sombra depois que a página rola
     if (header) {
         var setScrolled = function () {
@@ -103,8 +112,9 @@
     var searchActive = -1;   // item destacado pelas setas do teclado
 
     // minúsculas e sem acento, mantendo o mesmo nº de caracteres do original
+    // (o "ı" sem pingo do título "Sobre mım" conta como "i")
     function normalize(text) {
-        return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0131/g, 'i');
     }
 
     function closeSearch() {
@@ -252,56 +262,57 @@
     /* ---------- 4. ANIMAÇÕES DE ENTRADA ---------- */
 
     (function reveal() {
-        // Cada grupo anima junto; os itens de um mesmo grupo entram em sequência
-        var groups = [
-            '.sobre__title, .sobre__foto',
-            '.sobre__content p',
-            '.services__title',
-            '.service-card',
-            '.authority h2',
-            '.authority__item',
-            '.contact__intro h2, .contact__newsletter',
-            '.window',
+        var selector = [
+            '.sobre__title', '.sobre__foto', '.sobre__content p',
+            '.services__title', '.service-card',
+            '.authority h2', '.authority__item',
+            '.contact__intro h2', '.contact__newsletter', '.window',
             '.footer__container',
-            '.servico__imagem, .servico__texto'
-        ];
+            '.servico__imagem', '.servico__texto'
+        ].join(', ');
 
-        var items = [];
-        groups.forEach(function (selector) {
-            document.querySelectorAll(selector).forEach(function (el, i) {
-                el.classList.add('reveal');
-                el.style.setProperty('--reveal-delay', (i * 0.1) + 's');
-                items.push(el);
-            });
-        });
-        if (!items.length) return;
+        var items = Array.prototype.slice.call(document.querySelectorAll(selector));
+        // Sem animação: nada é escondido, o conteúdo aparece direto
+        if (!items.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+        items.forEach(function (el) { el.classList.add('reveal'); });
+
+        var BASE = 0.1;     // respiro antes de começar a aparecer (s)
+        var STEP = 0.14;    // intervalo entre itens que entram juntos (s)
+        var LONGEST = 1.3;  // maior duração da transição no CSS (s)
 
         // Depois de revelado, o elemento larga as classes: assim os hovers
         // voltam a usar as próprias transições (sem o atraso da entrada).
-        function show(el) {
+        function show(el, delay) {
+            el.style.setProperty('--reveal-delay', delay + 's');
             el.classList.add('is-visible');
-            var delay = parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0;
             setTimeout(function () {
                 el.classList.remove('reveal', 'is-visible');
                 el.style.removeProperty('--reveal-delay');
-            }, (delay + 0.8) * 1000);
-        }
-
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-            items.forEach(function (el) { el.classList.remove('reveal'); });
-            return;
+            }, (delay + LONGEST + 0.1) * 1000);
         }
 
         var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                // Revela ao entrar na tela — e também o que já ficou para cima
-                // (ex.: a pessoa pulou direto para #contato pelo menu).
-                var passed = entry.boundingClientRect.bottom < 0;
-                if (!entry.isIntersecting && !passed) return;
-                show(entry.target);
+            // Entram os que chegaram à tela — e também o que já ficou para cima
+            // (ex.: a pessoa pulou direto para #contato pelo menu).
+            var batch = entries.filter(function (entry) {
+                return entry.isIntersecting || entry.boundingClientRect.bottom < 0;
+            });
+
+            // Quem entrou junto aparece em sequência, de cima para baixo e da
+            // esquerda para a direita; quem entra sozinho só espera o respiro.
+            batch.sort(function (a, b) {
+                return (a.boundingClientRect.top - b.boundingClientRect.top) ||
+                    (a.boundingClientRect.left - b.boundingClientRect.left);
+            });
+
+            var order = 0;
+            batch.forEach(function (entry) {
+                var above = !entry.isIntersecting;
+                show(entry.target, above ? 0 : BASE + (order++) * STEP);
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
         items.forEach(function (el) { observer.observe(el); });
     })();

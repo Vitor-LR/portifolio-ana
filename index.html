@@ -48,7 +48,7 @@
     <link rel="preload" href="assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/img/hero-ana.webp" as="image" type="image/webp" fetchpriority="high">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=5">
+    <link rel="stylesheet" href="assets/css/style.css?v=8">
 
     <!-- Dados estruturados (schema.org): dizem ao Google quem é a Ana -->
     <script type="application/ld+json">
@@ -153,7 +153,10 @@
         <!-- ============ SOBRE ============ -->
         <section class="sobre" id="sobre" data-titulo="Sobre mim">
             <div class="sobre__visual">
-                <h2 class="sobre__title"><span>sobre</span> <span>mim</span></h2>
+                <!-- "mım" usa o i sem pingo (ı) de propósito: com as linhas coladas, o pingo
+                     encostava no "e" de "Sobre". O aria-label garante a leitura correta. -->
+                <h2 class="sobre__title" aria-label="Sobre mim"><span aria-hidden="true">Sobre</span> <span
+                        aria-hidden="true">mım</span></h2>
                 <div class="sobre__foto">
                     <img src="assets/img/sobre-polaroid.webp" width="547" height="626" loading="lazy"
                         alt="Retrato da Ana Paula em uma foto estilo polaroid">
@@ -174,7 +177,7 @@
 
         <!-- ============ SERVIÇOS ============ -->
         <section class="services" id="servicos" data-titulo="Serviços">
-            <h2 class="services__title">o que<br>eu faço?</h2>
+            <h2 class="services__title">O que<br>eu faço?</h2>
 
             <div class="services__grid">
 
@@ -239,7 +242,7 @@
         <!-- ============ EXPERIÊNCIA & AUTORIDADE ============ -->
         <section class="authority" id="experiencia" data-titulo="Experiência">
             <div class="authority__container">
-                <h2>experiência &amp; autoridade</h2>
+                <h2>Experiência &amp; Autoridade</h2>
 
                 <div class="authority__grid">
                     <div class="authority__item">
@@ -398,9 +401,9 @@
         </div>
     </dialog>
 
-    <script src="js/script.js?v=5" defer></script>
-    <script src="js/contact-form.js?v=5" defer></script>
-    <script src="js/elastic-scroll.js?v=5" defer></script>
+    <script src="js/script.js?v=8" defer></script>
+    <script src="js/contact-form.js?v=8" defer></script>
+    <script src="js/elastic-scroll.js?v=8" defer></script>
 </body>
 
 </html>
