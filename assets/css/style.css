@@ -1528,34 +1528,81 @@ textarea {
         font-weight: 700;
     }
 
-    /* --- hero empilhado: nome + assinatura em cima, foto encostada na base --- */
+    /* --- hero em tela cheia: foto em cima (começa atrás da navbar), nome +
+           assinatura embaixo, sobre a base esfumada da foto --- */
     .hero {
-        --hero-title: clamp(3.5rem, 21vw, 8rem);
+        --hero-title: clamp(3.5rem, 23.5vw, 8rem);
+        /* a primeira tela inteira é sempre do hero, em qualquer celular: o
+           "sobre" só aparece ao rolar. O piso evita um hero achatado com o
+           celular deitado. */
+        --hero-h: max(100vh, min(34rem, 135vw));
 
-        height: auto;
-        min-height: 0;
         flex-direction: column;
         align-items: center;
-        padding: calc(var(--nav-clear) + 1.25rem + var(--overscroll)) 1.25rem 0;
+        padding: calc(2.75rem + var(--overscroll)) 0 0;
     }
 
-    .hero__copy {
-        transform: none;
+    /* svh = altura visível com as barras do navegador abertas (a da chegada) */
+    @supports (height: 100svh) {
+        .hero {
+            --hero-h: max(100svh, min(34rem, 135vw));
+        }
     }
 
-    .hero__copy p {
-        font-size: clamp(1.1rem, 4.4vw, 1.75rem);
-    }
-
+    /* A foto começa atrás da navbar e ocupa a altura que sobra acima do nome
+       (o "peso" 1000 dá a ela praticamente todo o espaço livre), até o teto de
+       115vw: nele a revista, o celular e o tablet aparecem inteiros, quase de
+       borda a borda (a posição horizontal centraliza esse conjunto, não a
+       foto). Acima do teto a foto ampliaria e cortaria os objetos nas laterais. */
     .hero__img {
         position: static;
         z-index: 0;
-        width: min(150%, 760px);
+        order: 1;
+        flex: 1000 1 0;
+        width: 100%;
         height: auto;
-        margin-top: -4%;
-        /* suaviza o recorte do topo da foto, que no desktop fica fora da tela */
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
-        mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+        min-height: 0;
+        max-height: min(115vw, 46rem);
+        object-fit: cover;
+        object-position: 52.3% 0;
+        /* topo: um esfumado curto logo abaixo da navbar (e o recorte do pescoço
+           some quando a página rola); base: a foto se desfaz no papel, e é
+           nessa faixa que o nome se apoia */
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0.5rem, #000 3.5rem, #000 76%, rgba(0, 0, 0, 0.72) 86%, rgba(0, 0, 0, 0.32) 94%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0.5rem, #000 3.5rem, #000 76%, rgba(0, 0, 0, 0.72) 86%, rgba(0, 0, 0, 0.32) 94%, transparent 100%);
+    }
+
+    /* Em telas mais altas, a altura que a foto não usa vai para dois
+       espaçadores: 3 partes entre a foto e o nome (o texto desce) e 2 partes
+       sob a assinatura. Em telas justas o primeiro some e o nome volta a se
+       apoiar na base esfumada da foto. */
+    .hero::before,
+    .hero::after {
+        content: "";
+    }
+
+    .hero::before {
+        order: 2;
+        flex: 3 1 0;
+    }
+
+    .hero__copy {
+        order: 3;
+        margin-top: calc(var(--hero-title) * -0.33);
+        padding-inline: 1rem;
+        transform: none;
+    }
+
+    /* a assinatura ocupa a mesma largura do nome */
+    .hero__copy p {
+        margin-top: calc(var(--hero-title) * -0.12);
+        font-size: calc(var(--hero-title) * 0.335);
+    }
+
+    .hero::after {
+        order: 4;
+        flex: 2 1 0;
+        min-height: 1.5rem;
     }
 
     /* --- seções deixam de ocupar a tela inteira --- */
