@@ -1,0 +1,6 @@
+# robots.txt — Ana Fraes
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.anafraes.com.br/sitemap.xml

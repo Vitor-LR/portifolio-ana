@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7d0000">
+    <!-- Marca que o JS está ativo antes da primeira pintura: as animações de
+         entrada só escondem conteúdo quando há JS para revelá-lo depois. -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <title>Ana Fraes | Social Media &amp; Estratégia de Conteúdo</title>
+    <meta name="description"
+        content="Ana Fraes é estrategista de conteúdo e Social Media com foco em posicionamento digital, marketing de influência e redação persuasiva. Atendimento para marcas pessoais, negócios e influenciadoras.">
+    <meta name="author" content="Ana Paula Fernandes">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.anafraes.com.br/">
+
+    <!-- Open Graph (WhatsApp, Instagram, LinkedIn, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.anafraes.com.br/">
+    <meta property="og:title" content="Ana Fraes | Social Media &amp; Estratégia de Conteúdo">
+    <meta property="og:description"
+        content="Estrategista de conteúdo com foco em posicionamento digital, marketing de influência e redação persuasiva.">
+    <meta property="og:image" content="https://www.anafraes.com.br/assets/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ana Fraes — branding &amp; estratégia">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Ana Fraes">
+
+    <!-- Twitter Card (X) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ana Fraes | Social Media &amp; Estratégia de Conteúdo">
+    <meta name="twitter:description"
+        content="Estrategista de conteúdo com foco em posicionamento digital, marketing de influência e redação persuasiva.">
+    <meta name="twitter:image" content="https://www.anafraes.com.br/assets/img/og.jpg">
+
+    <!-- Favicon adaptativo: vermelho no tema claro do navegador, branco no escuro.
+         A primeira linha (sem media) é o padrão para quem não entende a media query. -->
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Fontes auto-hospedadas: preload das duas usadas na primeira dobra -->
+    <link rel="preload" href="assets/fonts/perandory-semicondensed.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/img/hero-ana.webp" as="image" type="image/webp" fetchpriority="high">
+
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
+
+    <!-- Dados estruturados (schema.org): dizem ao Google quem é a Ana -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ana Paula Fernandes",
+        "alternateName": "Ana Fraes",
+        "url": "https://www.anafraes.com.br/",
+        "image": "https://www.anafraes.com.br/assets/img/og.jpg",
+        "jobTitle": "Estrategista de Conteúdo e Social Media",
+        "worksFor": { "@type": "Organization", "name": "Ana Fraes" },
+        "email": "contatoanafraes@gmail.com",
+        "sameAs": [
+            "https://www.instagram.com/anafraes/",
+            "https://www.linkedin.com/in/ana-paula-fernandes-1b17b0254/",
+            "https://www.tiktok.com/@anafernand6s",
+            "https://anafraes.substack.com/"
+        ],
+        "knowsAbout": [
+            "Social Media",
+            "Estratégia de Conteúdo",
+            "Marketing de Influência",
+            "Posicionamento Digital",
+            "Redação Persuasiva"
+        ]
+    }
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Ícones reutilizados (referenciados com <use href="#i-...">) -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-star" viewBox="0 0 24 24">
+            <path d="M12 2.2l2.95 6.27 6.85.86-5.03 4.7 1.3 6.77L12 17.5l-6.07 3.3 1.3-6.77L2.2 9.33l6.85-.86z" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+            <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-instagram" viewBox="0 0 16 16">
+            <path fill="currentColor"
+                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.218 4.109 4.109 0 0 0 0-8.218m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 16 16">
+            <path fill="currentColor"
+                d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+        </symbol>
+        <symbol id="i-tiktok" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+        </symbol>
+    </svg>
+
+    <!-- ============ NAVBAR (flutuante) ============ -->
+    <header class="site-header">
+        <nav class="navbar" id="navbar" aria-label="Navegação principal">
+            <a class="navbar__logo" href="https://www.instagram.com/anafraes/" target="_blank"
+                rel="noopener">@anafraes</a>
+
+            <ul class="navbar__links" id="navbar-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="https://anafraes.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+            </ul>
+
+            <div class="navbar__search" role="search">
+                <input type="search" id="busca" placeholder="Buscar" aria-label="Buscar no site" autocomplete="off"
+                    spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                    aria-controls="busca-resultados">
+                <div class="search-results" id="busca-resultados" role="listbox" aria-label="Resultados da busca"
+                    hidden></div>
+            </div>
+
+            <button class="navbar__toggle" type="button" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="navbar-links">
+                <span class="navbar__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="home" data-titulo="Home">
+            <div class="hero__copy">
+                <h1>ANA FRAES</h1>
+                <p>branding &amp; <strong>estratégia</strong></p>
+            </div>
+            <img class="hero__img" src="assets/img/hero-ana.webp" width="1366" height="729"
+                alt="Ana Paula segurando uma revista, um tablet e um celular" fetchpriority="high">
+        </section>
+
+        <!-- ============ SOBRE ============ -->
+        <section class="sobre" id="sobre" data-titulo="Sobre mim">
+            <div class="sobre__visual">
+                <h2 class="sobre__title"><span>sobre</span> <span>mim</span></h2>
+                <div class="sobre__foto">
+                    <img src="assets/img/sobre-polaroid.webp" width="547" height="626" loading="lazy"
+                        alt="Retrato da Ana Paula em uma foto estilo polaroid">
+                </div>
+            </div>
+            <div class="sobre__content">
+                <p>Oi, eu sou a Ana! Tenho 22 anos e trabalho com Social Media e estratégia de conteúdo desde 2022.
+                    Mas minha relação com o marketing começou bem antes, ainda na adolescência, observando como
+                    pessoas e marcas constroem presença na internet.</p>
+                <p>Hoje, atuo com estratégia criativa, branding pessoal e redação persuasiva, sempre partindo de uma
+                    ideia: marketing não é só execução. É posicionamento.</p>
+                <p>Como nativa digital, uso meu repertório cultural e meu olhar sobre comportamento para identificar
+                    tendências, padrões e oportunidades antes que elas fiquem óbvias.</p>
+                <p>No fim, meu trabalho é transformar leitura de mercado em estratégia que faz marcas ocuparem espaço
+                    (e serem lembradas).</p>
+            </div>
+        </section>
+
+        <!-- ============ SERVIÇOS ============ -->
+        <section class="services" id="servicos" data-titulo="Serviços">
+            <h2 class="services__title">o que<br>eu faço?</h2>
+
+            <div class="services__grid">
+
+                <a class="service-card" href="servicos/diagnostico-de-posicionamento.html">
+                    <div class="service-card__media">
+                        <img src="assets/img/servico-diagnostico.webp" width="438" height="265" loading="lazy"
+                            alt="Mesa de trabalho com notebook e caderno">
+                        <h3 class="service-card__name"><svg class="icon">
+                                <use href="#i-star" />
+                            </svg> DIAGNÓSTICO DE POSICIONAMENTO</h3>
+                    </div>
+                    <div class="service-card__content">
+                        <p class="service-card__label">Consultoria única de 1h30.</p>
+                        <p class="service-card__text">Encontro online para análise de perfil, diagnóstico de
+                            posicionamento e entrega de um documento com estratégia e próximos passos.</p>
+                        <span class="service-card__more"><span>Saiba mais</span> <svg class="icon">
+                                <use href="#i-arrow" />
+                            </svg></span>
+                    </div>
+                </a>
+
+                <a class="service-card" href="servicos/acompanhamento-mensal.html">
+                    <div class="service-card__media">
+                        <img src="assets/img/servico-mentoria.webp" width="438" height="353" loading="lazy"
+                            alt="Mãos trabalhando em um notebook">
+                        <h3 class="service-card__name"><svg class="icon">
+                                <use href="#i-star" />
+                            </svg> ACOMPANHAMENTO MENSAL</h3>
+                    </div>
+                    <div class="service-card__content">
+                        <p class="service-card__label">2 sessões de 2h por mês.</p>
+                        <p class="service-card__text">Mentoria online para redes sociais com análise de conteúdo,
+                            planejamento estratégico, suporte entre os encontros via WhatsApp e relatórios de
+                            progresso.</p>
+                        <span class="service-card__more"><span>Saiba mais</span> <svg class="icon">
+                                <use href="#i-arrow" />
+                            </svg></span>
+                    </div>
+                </a>
+
+                <a class="service-card" href="servicos/social-media.html">
+                    <div class="service-card__media">
+                        <img src="assets/img/servico-social-media.webp" width="392" height="504" loading="lazy"
+                            alt="Pessoa usando redes sociais no celular junto a um notebook">
+                        <h3 class="service-card__name"><svg class="icon">
+                                <use href="#i-star" />
+                            </svg> SOCIAL MEDIA</h3>
+                    </div>
+                    <div class="service-card__content">
+                        <p class="service-card__label">Acompanhamento diário.</p>
+                        <p class="service-card__text">Execução diária de estratégia, posicionamento, planejamento de
+                            conteúdos e análise de métricas. Focado em resultados de negócios.</p>
+                        <span class="service-card__more"><span>Saiba mais</span> <svg class="icon">
+                                <use href="#i-arrow" />
+                            </svg></span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ============ EXPERIÊNCIA & AUTORIDADE ============ -->
+        <section class="authority" id="experiencia" data-titulo="Experiência">
+            <div class="authority__container">
+                <h2>experiência &amp; autoridade</h2>
+
+                <div class="authority__grid">
+                    <div class="authority__item">
+                        <h3 class="authority__number">+4</h3>
+                        <p>Anos atuando com marketing de conteúdo para profissionais.</p>
+                    </div>
+                    <div class="authority__item">
+                        <h3 class="authority__number">Agências</h3>
+                        <p>Experiência prática em diferentes nichos do mercado.</p>
+                    </div>
+                    <div class="authority__item">
+                        <h3 class="authority__number">Branding</h3>
+                        <p>Foco em personal branding e posicionamento para creators.</p>
+                    </div>
+                    <div class="authority__item">
+                        <h3 class="authority__number">Gen Z</h3>
+                        <p>Conhecimento e vivência do comportamento digital da Geração Z.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTATO ============ -->
+        <section class="contact" id="contato" data-titulo="Contato">
+            <div class="contact__layout">
+                <div class="contact__intro">
+                    <h2>Entre em contato!</h2>
+                    <div class="contact__newsletter">
+                        <h3>Quer aprofundar mais um pouco?</h3>
+                        <p>Conheça a <strong>Vitrine</strong>, minha newsletter semanal.</p>
+                        <a class="contact__subscribe" href="https://anafraes.substack.com/" target="_blank"
+                            rel="noopener">ASSINE AQUI</a>
+                    </div>
+                </div>
+
+                <!-- Janela "retrô" do formulário: desenhada em CSS (sem imagem de fundo),
+                     para o formulário crescer com o conteúdo em qualquer tela. -->
+                <div class="window">
+                    <div class="window__bar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 18h18" />
+                        </svg>
+                        <svg viewBox="0 0 24 24">
+                            <rect x="4" y="4" width="16" height="16" />
+                        </svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4l16 16M20 4L4 20" />
+                        </svg>
+                    </div>
+
+                    <!-- Sem "action" de propósito: o envio é feito pelo contact-form.js, depois
+                         da confirmação "não sou um robô" (ver o popup no fim da página). -->
+                    <form class="contact-form" id="form-contato">
+                        <!-- Honeypot anti-spam: invisível para pessoas; robôs preenchem e o envio é descartado -->
+                        <input type="checkbox" name="botcheck" class="contact-form__honey" tabindex="-1"
+                            autocomplete="off" aria-hidden="true">
+
+                        <label for="contato-nome">Nome</label>
+                        <input id="contato-nome" type="text" name="name" autocomplete="name" required>
+
+                        <label for="contato-email">E-mail</label>
+                        <input id="contato-email" type="email" name="email" autocomplete="email" required>
+
+                        <label for="contato-celular">Celular</label>
+                        <input id="contato-celular" type="tel" name="phone" autocomplete="tel" inputmode="tel"
+                            required>
+
+                        <label for="contato-mensagem">Mensagem</label>
+                        <textarea id="contato-mensagem" name="message" rows="4" required></textarea>
+
+                        <button class="btn-pill contact-form__submit" type="submit">ENVIAR</button>
+                        <noscript>
+                            <p class="contact-form__noscript">O formulário precisa de JavaScript. Se preferir,
+                                escreva para <a href="mailto:contatoanafraes@gmail.com">contatoanafraes@gmail.com</a>.
+                            </p>
+                        </noscript>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__left">
+                <h2>CONTATO</h2>
+                <a href="mailto:contatoanafraes@gmail.com">contatoanafraes@gmail.com</a>
+            </div>
+            <ul class="footer__right">
+                <li><a href="https://www.instagram.com/anafraes/" target="_blank" rel="noopener"><svg
+                            class="icon" aria-hidden="true">
+                            <use href="#i-instagram" />
+                        </svg>Instagram</a></li>
+                <li><a href="https://www.linkedin.com/in/ana-paula-fernandes-1b17b0254/" target="_blank"
+                        rel="noopener"><svg class="icon" aria-hidden="true">
+                            <use href="#i-linkedin" />
+                        </svg>LinkedIn</a></li>
+                <li><a href="https://www.tiktok.com/@anafernand6s" target="_blank" rel="noopener"><svg
+                            class="icon" aria-hidden="true">
+                            <use href="#i-tiktok" />
+                        </svg>TikTok</a></li>
+            </ul>
+            <p class="footer__copy">© <span data-ano>2026</span> Ana Fraes</p>
+        </div>
+    </footer>
+
+    <!-- ============ POPUP DO FORMULÁRIO ============
+         Abre ao clicar em ENVIAR. Painel 1: confirmação "não sou um robô".
+         Painel 2: agradecimento, depois que a mensagem foi enviada. -->
+    <dialog class="modal" id="modal-contato" aria-labelledby="modal-titulo-confirmar">
+        <div class="window__bar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 18h18" />
+            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" />
+            </svg>
+            <button class="modal__close" type="button" data-modal-close aria-label="Fechar">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4l16 16M20 4L4 20" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="modal__panel" data-painel="confirmar">
+            <h2 id="modal-titulo-confirmar">Quase lá!</h2>
+            <p>Confirme que você não é um robô para enviar sua mensagem.</p>
+
+            <label class="robot-check" for="modal-robo">
+                <input type="checkbox" id="modal-robo">
+                <span class="robot-check__box" aria-hidden="true"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg></span>
+                <span>Não sou um robô</span>
+            </label>
+
+            <p class="modal__error" role="alert" hidden></p>
+
+            <div class="modal__actions">
+                <button type="button" class="btn-pill btn-pill--ghost" data-modal-close>CANCELAR</button>
+                <button type="button" class="btn-pill" id="modal-enviar" disabled>ENVIAR MENSAGEM</button>
+            </div>
+        </div>
+
+        <div class="modal__panel modal__panel--center" data-painel="sucesso" hidden>
+            <svg class="icon modal__star" aria-hidden="true">
+                <use href="#i-star" />
+            </svg>
+            <h2 id="modal-titulo-sucesso">Mensagem enviada!</h2>
+            <p>Obrigada pelo contato. Recebi sua mensagem e respondo em breve.</p>
+            <div class="modal__actions">
+                <button type="button" class="btn-pill" id="modal-voltar" data-modal-close>VOLTAR</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="js/script.js?v=5" defer></script>
+    <script src="js/contact-form.js?v=5" defer></script>
+    <script src="js/elastic-scroll.js?v=5" defer></script>
+</body>
+
+</html>
