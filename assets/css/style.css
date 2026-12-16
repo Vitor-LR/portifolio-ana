@@ -1590,11 +1590,24 @@ textarea {
         }
     }
 
+    /* iPhone: no iOS 26 a barra do Safari é translúcida e flutua sobre a página,
+       mas o svh termina ACIMA dela, então o "sobre" aparecia por trás. O hero
+       ganha essa faixa a mais, só de papel: nome e assinatura continuam acima
+       da barra. (-webkit-touch-callout só existe no iOS.) */
+    @supports (-webkit-touch-callout: none) {
+        @media (max-width: 600px) and (orientation: portrait) {
+            .hero {
+                --hero-bar: 8.5rem;
+                --hero-h: calc(max(100svh, min(34rem, 135vw)) + var(--hero-bar));
+                padding-bottom: var(--hero-bar);
+            }
+        }
+    }
+
     /* A foto começa atrás da navbar e ocupa a altura que sobra acima do nome
        (o "peso" 1000 dá a ela praticamente todo o espaço livre), até o teto de
-       115vw: nele a revista, o celular e o tablet aparecem inteiros, quase de
-       borda a borda (a posição horizontal centraliza esse conjunto, não a
-       foto). Acima do teto a foto ampliaria e cortaria os objetos nas laterais. */
+       115vw; acima dele a foto ampliaria e cortaria os objetos nas laterais.
+       A posição horizontal centraliza o pescoço / botão da gola na tela. */
     .hero__img {
         position: static;
         z-index: 0;
@@ -1605,7 +1618,7 @@ textarea {
         min-height: 0;
         max-height: min(115vw, 46rem);
         object-fit: cover;
-        object-position: 52.3% 0;
+        object-position: 46.5% 0;
         /* topo: um esfumado curto logo abaixo da navbar (e o recorte do pescoço
            some quando a página rola); base: a foto se desfaz no papel, e é
            nessa faixa que o nome se apoia */
