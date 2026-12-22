@@ -21,7 +21,7 @@
     'use strict';
 
     var ENDPOINT = 'https://api.web3forms.com/submit';
-    var ACCESS_KEY = '08399bc3-6f5b-477c-ab38-59442c206fb1';
+    var ACCESS_KEY = 'dd633333-3540-4462-adf3-ad3512df3db6';
 
     var form = document.getElementById('form-contato');
     var modal = document.getElementById('modal-contato');
