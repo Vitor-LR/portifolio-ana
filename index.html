@@ -12,17 +12,17 @@
     <title>Ana Fraes | Social Media &amp; Estratégia de Conteúdo</title>
     <meta name="description"
         content="Ana Fraes é estrategista de conteúdo e Social Media com foco em posicionamento digital, marketing de influência e redação persuasiva. Atendimento para marcas pessoais, negócios e influenciadoras.">
-    <meta name="author" content="Ana Paula Fernandes">
+    <meta name="author" content="Ana Fraes">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.anafraes.com.br/">
+    <link rel="canonical" href="https://anafraes.com.br/">
 
     <!-- Open Graph (WhatsApp, Instagram, LinkedIn, Facebook) -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.anafraes.com.br/">
+    <meta property="og:url" content="https://anafraes.com.br/">
     <meta property="og:title" content="Ana Fraes | Social Media &amp; Estratégia de Conteúdo">
     <meta property="og:description"
         content="Estrategista de conteúdo com foco em posicionamento digital, marketing de influência e redação persuasiva.">
-    <meta property="og:image" content="https://www.anafraes.com.br/assets/img/og.jpg">
+    <meta property="og:image" content="https://anafraes.com.br/assets/img/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Ana Fraes — branding &amp; estratégia">
@@ -34,7 +34,7 @@
     <meta name="twitter:title" content="Ana Fraes | Social Media &amp; Estratégia de Conteúdo">
     <meta name="twitter:description"
         content="Estrategista de conteúdo com foco em posicionamento digital, marketing de influência e redação persuasiva.">
-    <meta name="twitter:image" content="https://www.anafraes.com.br/assets/img/og.jpg">
+    <meta name="twitter:image" content="https://anafraes.com.br/assets/img/og.jpg">
 
     <!-- Favicon adaptativo: vermelho no tema claro do navegador, branco no escuro.
          A primeira linha (sem media) é o padrão para quem não entende a media query. -->
@@ -50,30 +50,57 @@
 
     <link rel="stylesheet" href="assets/css/style.css?v=19">
 
-    <!-- Dados estruturados (schema.org): dizem ao Google quem é a Ana -->
+    <!-- Dados estruturados (schema.org): dizem ao Google que este é o site oficial
+         de "Ana Fraes" e listam as outras formas do nome (junto, nome completo). -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Ana Paula Fernandes",
-        "alternateName": "Ana Fraes",
-        "url": "https://www.anafraes.com.br/",
-        "image": "https://www.anafraes.com.br/assets/img/og.jpg",
-        "jobTitle": "Estrategista de Conteúdo e Social Media",
-        "worksFor": { "@type": "Organization", "name": "Ana Fraes" },
-        "email": "contatoanafraes@gmail.com",
-        "sameAs": [
-            "https://www.instagram.com/anafraes/",
-            "https://www.linkedin.com/in/ana-paula-fernandes-1b17b0254/",
-            "https://www.tiktok.com/@anafernand6s",
-            "https://anafraes.substack.com/"
-        ],
-        "knowsAbout": [
-            "Social Media",
-            "Estratégia de Conteúdo",
-            "Marketing de Influência",
-            "Posicionamento Digital",
-            "Redação Persuasiva"
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://anafraes.com.br/#site",
+                "url": "https://anafraes.com.br/",
+                "name": "Ana Fraes",
+                "alternateName": ["anafraes", "anafraes.com.br", "Ana Fraes | Branding & Estratégia"],
+                "inLanguage": "pt-BR",
+                "publisher": { "@id": "https://anafraes.com.br/#ana" }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://anafraes.com.br/#ana",
+                "name": "Ana Fraes",
+                "alternateName": ["anafraes", "Ana Paula Fernandes", "Ana Paula Fraes"],
+                "givenName": "Ana",
+                "familyName": "Fraes",
+                "url": "https://anafraes.com.br/",
+                "image": "https://anafraes.com.br/assets/img/og.jpg",
+                "jobTitle": "Estrategista de Conteúdo e Social Media",
+                "description": "Ana Fraes é estrategista de conteúdo e Social Media, com foco em branding pessoal, posicionamento digital e redação persuasiva.",
+                "email": "contatoanafraes@gmail.com",
+                "sameAs": [
+                    "https://www.instagram.com/anafraes/",
+                    "https://www.linkedin.com/in/ana-paula-fernandes-1b17b0254/",
+                    "https://www.tiktok.com/@anafernand6s",
+                    "https://anafraes.substack.com/"
+                ],
+                "knowsAbout": [
+                    "Social Media",
+                    "Estratégia de Conteúdo",
+                    "Branding Pessoal",
+                    "Marketing de Influência",
+                    "Posicionamento Digital",
+                    "Redação Persuasiva"
+                ]
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://anafraes.com.br/#pagina",
+                "url": "https://anafraes.com.br/",
+                "name": "Ana Fraes | Social Media & Estratégia de Conteúdo",
+                "inLanguage": "pt-BR",
+                "isPartOf": { "@id": "https://anafraes.com.br/#site" },
+                "mainEntity": { "@id": "https://anafraes.com.br/#ana" }
+            }
         ]
     }
     </script>
@@ -147,7 +174,7 @@
                 <p>branding &amp; <strong>estratégia</strong></p>
             </div>
             <img class="hero__img" src="assets/img/hero-ana.webp" width="1366" height="729"
-                alt="Ana Paula segurando uma revista, um tablet e um celular" fetchpriority="high">
+                alt="Ana Fraes segurando uma revista, um tablet e um celular" fetchpriority="high">
         </section>
 
         <!-- ============ SOBRE ============ -->
@@ -159,7 +186,7 @@
                         aria-hidden="true">mım</span></h2>
                 <div class="sobre__foto">
                     <img src="assets/img/sobre-polaroid.webp" width="547" height="626" loading="lazy"
-                        alt="Retrato da Ana Paula em uma foto estilo polaroid">
+                        alt="Retrato de Ana Fraes em uma foto estilo polaroid">
                 </div>
             </div>
             <div class="sobre__content">

@@ -8,7 +8,7 @@ cada serviço.
 sem build.**
 
 O visual segue a identidade do site atual da Ana
-([anafraes.com.br](https://www.anafraes.com.br/)): vermelho `#7d0000`, creme
+([anafraes.com.br](https://anafraes.com.br/)): vermelho `#7d0000`, creme
 `#ffebb9`, fundo "papel" `#e7e7e7`, título em Perandory SemiCondensed e textos
 em Montserrat. O código foi escrito do zero.
 
@@ -108,7 +108,7 @@ python3 -m http.server 8000
 ## Antes de publicar
 
 - **Domínio**: `canonical`, Open Graph, `sitemap.xml` e `robots.txt` apontam
-  para `https://www.anafraes.com.br`. Se o site for publicado em outro
+  para `https://anafraes.com.br`. Se o site for publicado em outro
   endereço, troque nesses lugares. No GitHub Pages com domínio próprio,
   crie também um arquivo `CNAME` com o domínio.
 - **Fonte do título**: a Perandory SemiCondensed tem licença própria —

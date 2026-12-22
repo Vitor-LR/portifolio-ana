@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.anafraes.com.br/sitemap.xml
+Sitemap: https://anafraes.com.br/sitemap.xml
